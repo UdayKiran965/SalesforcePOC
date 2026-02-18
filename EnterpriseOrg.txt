@@ -1,0 +1,39 @@
+Case Management - Central system to create, track, and resolve customer support cases.
+Case Assignment Rules - Automatically route cases to agents or queues.
+Escalation Rules - Escalate cases based on SLA or priority.
+Auto Response Rules - Send automated email responses.
+Email-to-Case - Convert incoming emails into support cases.
+Web-to-Case - Create cases from website forms.
+Case Queues - Group cases for assignment.
+Knowledge Base - Self-service and agent knowledge articles.
+Macros - Automations for repetitive tasks.
+Quick Text - Predefined agent responses.
+Service Console - Unified service workspace.
+Omni-Channel Routing - Distribute work based on availability.
+Skills-Based Routing - Assign cases based on expertise.
+Presence Configurations - Manage agent availability.
+Entitlements - Define service agreements.
+Milestones - Track SLA time-based steps.
+Service Contracts - Long-term service agreements.
+Reports - Service performance analytics.
+Dashboards - Visual KPIs.
+Automation Flows - Workflow automation.
+Apex Triggers - Custom automation logic.
+API Integrations - External system connectivity.
+Permission Sets - Granular access control.
+Profiles - Role-based permissions.
+Asset Management - Track customer products.
+Work Orders - Manage service tasks.
+Service Appointments - Schedule field visits.
+Customer Community - Self-service customer portal.
+Partner Community - Partner support portal.
+CTI Integration - Telephony integration.
+Live Chat - Real-time customer chat.
+Social Customer Service - Support via social channels.
+Messaging Channels - WhatsApp, SMS, messaging apps.
+Incident Management - Track major incidents.
+Problem Management - Root cause analysis.
+Change Management - Manage system/service changes.
+Service Analytics - Advanced service analytics.
+Customer Feedback Surveys - Collect CSAT data.
+

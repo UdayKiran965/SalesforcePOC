@@ -1,0 +1,48 @@
+Case Management
+Case Assignment Rules
+Escalation Rules
+Auto Response Rules
+Omni-Channel Routing
+Entitlements
+Milestones
+Knowledge Base
+Email-to-Case
+Web-to-Case
+Macros
+Quick Text
+Service Console
+Live Chat
+CTI Integration
+Field Service Management
+Einstein Bots
+Case Queues
+Service Level Agreements(SLAs)
+Reports
+Dashboards
+Automation Flows
+Apex Triggers
+API Integrations
+Data Storage Monitoring
+Permission Sets
+Profiles
+Service Contracts
+Customer Community
+Partner Community
+Incident Management
+Problem Management
+Change Management
+Asset Management
+Work Orders
+Service Appointments
+Routing Configurations
+Skills-Based Routing
+Presence Configurations
+Social Customer Service
+Messaging Channels
+Case Swarming
+Service Analytics
+Customer Feedback Surveys
+Knowledge Recommendations
+Einstein Case Classification
+Einstein Next Best Action
+Service Forecasting

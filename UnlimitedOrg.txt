@@ -1,0 +1,47 @@
+Case Management - Central support case system.
+Case Assignment Rules - Automatic routing.
+Escalation Rules - SLA-based escalation.
+Auto Response Rules - Automated case responses.
+Email-to-Case - Email-to-case automation.
+Web-to-Case - Web form case creation.
+Case Queues - Team-based case distribution.
+Knowledge Base - Self-service articles.
+Macros - Agent task automation.
+Quick Text - Predefined responses.
+Service Console - Unified agent workspace.
+Omni-Channel Routing - Intelligent work distribution.
+Skills-Based Routing - Expertise-based routing.
+Presence Configurations - Agent availability.
+Entitlements - Service agreements.
+Milestones - SLA tracking.
+Service Contracts - Customer contracts.
+Reports - Service analytics.
+Dashboards - KPI visualization.
+Automation Flows - Workflow automation.
+Apex Triggers - Custom automation.
+API Integrations - External integrations.
+Permission Sets - Access control.
+Profiles - Security configuration.
+Asset Management - Customer product tracking.
+Work Orders - Field service tasks.
+Service Appointments - Field scheduling.
+Customer Community - Self-service portal.
+Partner Community - Partner portal.
+CTI Integration - Telephony integration.
+Live Chat - Real-time chat support.
+Social Customer Service - Social channel support.
+Messaging Channels - Messaging support.
+Incident Management - Major incident tracking.
+Problem Management - Root cause analysis.
+Change Management - Service change tracking.
+Service Analytics - Advanced analytics.
+Customer Feedback Surveys - CSAT collection.
+
+Einstein Bots - AI chatbots for customer interactions.
+Einstein Case Classification - AI case categorization.
+Einstein Next Best Action - AI-driven agent guidance.
+Knowledge Recommendations - AI article suggestions.
+Service Forecasting - Predict service demand.
+Field Service Management - Manage field technicians and scheduling.
+Case Swarming - Collaborative case resolution.
+Service 
