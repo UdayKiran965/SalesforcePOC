@@ -1,4 +1,8 @@
 def load_features_for_org(org_type):
+    """
+    Maps org type to correct feature file
+    """
+
     org_type = org_type.lower()
 
     if "developer" in org_type:
@@ -8,7 +12,7 @@ def load_features_for_org(org_type):
     elif "unlimited" in org_type:
         file_name = "UnlimitedOrg.txt"
     else:
-        file_name = "DeveloperOrg.txt"
+        file_name = "DeveloperOrg.txt"  # fallback
 
     capabilities = []
 

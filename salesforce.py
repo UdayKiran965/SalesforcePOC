@@ -24,6 +24,14 @@ class SalesforceConnector:
         )
         metadata["org_id"] = org["records"][0]["Id"]
         metadata["org_type"] = org["records"][0]["OrganizationType"]
+        
+        total_users = self.sf.query("SELECT COUNT() FROM User")
+        metadata["total_users"] = total_users["totalSize"]
+
+        active_users = self.sf.query(
+        "SELECT COUNT() FROM User WHERE IsActive = true"
+    )
+        metadata["active_users"] = active_users["totalSize"]
 
         # Object counts
         metadata["object_record_counts"] = {}
@@ -90,37 +98,6 @@ class SalesforceConnector:
 
 
 
-        # for obj in objects_to_check:
-        #     try:
-        #         result = self.sf.query(f"SELECT COUNT() FROM {obj}")
-        #         metadata["object_record_counts"][obj] = result["totalSize"]
-        #     except:
-        #         metadata["object_record_counts"][obj] = 0
-
-        # # Flows
-        # try:
-        #     flows = self.sf.toolingexecute(
-        #         "query/?q=SELECT+Id+FROM+Flow"
-        #     )
-        #     metadata["flows"] = {"total": len(flows["records"])}
-        # except:
-        #     metadata["flows"] = {"total": 0}
-
-        # # Apex
-        # try:
-        #     apex = self.sf.toolingexecute(
-        #         "query/?q=SELECT+Id+FROM+ApexClass"
-        #     )
-        #     metadata["apex_classes"] = apex["records"]
-        # except:
-        #     metadata["apex_classes"] = []
-
-        # metadata["service_channels"] = []
-
-        # return metadata
-        #metadata["object_record_counts"] = {}
-
-        # Optimized object existence check
         for obj in objects_to_check:
             try:
                 result = self.sf.query(f"SELECT Id FROM {obj} LIMIT 1")

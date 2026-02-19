@@ -5,6 +5,7 @@ from feature_loader import load_features_for_org
 from llm_engine import generate_ai_recommendations
 
 
+
 def evaluate_capability(capability_name, metadata):
     name = capability_name.lower()
 
@@ -122,33 +123,111 @@ def generate_excel(capabilities, metadata, output_path):
 
     return capability_results
 
+ 
+# def main():
 
-def main():
+#     print("🔐 Connecting to Salesforce...")
+#     sf = SalesforceConnector()
+
+#     print("📥 Fetching Metadata...")
+#     metadata = sf.fetch_metadata()
+
+#     org_type = metadata.get("org_type", "Developer")
+#     org_id = metadata.get("org_id", "unknown-org")
+
+#     print(f"🏢 Org Type: {org_type}")
+
+#     print("📄 Loading capability list...")
+#     capabilities = load_features_for_org(org_type)
+
+#     print("📊 Generating Excel capability results...")
+    
+
+#     excel_path = generate_excel(capabilities, metadata)
+
+#     print("📖 Reading Excel for UI generation...")
+#     df = pd.read_excel(excel_path)
+
+#     capability_results = df.to_dict(orient="records")
+
+#     print("🌐 Generating HTML report...")
+#     file_path = generate_html_report(org_id, capability_results)
+
+#     print(f"✅ Report generated: {file_path}")
+
+# def main():
+#     output_path = "output/AI_Service_Cloud_Capability_Report.xlsx"
+
+#     print("Connecting to Salesforce...")
+#     sf = SalesforceConnector()
+
+#     print("Fetching metadata...")
+#     metadata = sf.fetch_metadata()
+
+#     org_type = metadata.get("org_type", "Developer")
+#     print(f"Detected Org Type: {org_type}")
+   
+#     total_users = metadata.get("total_users", 0)
+#     active_users = metadata.get("active_users", 0)
+
+#     print(f"Detected Org Type: {org_type}")
+#     print(f"Total Users: {total_users}")
+#     print(f"Active Users: {active_users}")
+
+
+#     print("Loading features...")
+#     capabilities = load_features_for_org(org_type)
+
+#     print("Generating Excel...")
+#     capability_results = generate_excel(
+#         capabilities, metadata, output_path
+#     )
+# #     print("📊 Evaluating capabilities...")
+# #     capability_results = evaluate_capability(
+# #     capabilities,
+# #     metadata
+# # )
+#     print("Sending data to Cohere LLM...")
+#     ai_report = generate_ai_recommendations(capability_results)
+
+#     print("\n=== AI Productivity Report ===\n")
+#     print(ai_report)
+
+
+# if __name__ == "__main__":
+#     main()
+
+def run_analysis():
     output_path = "output/AI_Service_Cloud_Capability_Report.xlsx"
 
-    print("Connecting to Salesforce...")
+    # Connect Salesforce
     sf = SalesforceConnector()
 
-    print("Fetching metadata...")
+    # Fetch metadata
     metadata = sf.fetch_metadata()
 
     org_type = metadata.get("org_type", "Developer")
-    print(f"Detected Org Type: {org_type}")
+    total_users = metadata.get("total_users", 0)
+    active_users = metadata.get("active_users", 0)
 
-    print("Loading features...")
+    # Load org feature file
     capabilities = load_features_for_org(org_type)
 
-    print("Generating Excel...")
+    # Generate Excel & get evaluated data
     capability_results = generate_excel(
-        capabilities, metadata, output_path
+        capabilities,
+        metadata,
+        output_path
     )
 
-    print("Sending data to Cohere LLM...")
+    # Send only YES/NO results to LLM
     ai_report = generate_ai_recommendations(capability_results)
 
-    print("\n=== AI Productivity Report ===\n")
-    print(ai_report)
-
-
-if __name__ == "__main__":
-    main()
+    return {
+        "org_type": org_type,
+        "total_users": total_users,
+        "active_users": active_users,
+        "excel_path": output_path,
+        "capability_results": capability_results,
+        "ai_report": ai_report
+    }
